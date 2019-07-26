@@ -10,6 +10,7 @@ You may also brew install it directly.
 
 
 ### Design database schema
+Online tool for drawing diagram - [link](https://dbdiagram.io/d)
 
 
 *Others:
