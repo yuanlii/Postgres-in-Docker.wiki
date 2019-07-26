@@ -15,5 +15,15 @@ Other tools to consider:
 - [quickDBD](https://app.quickdatabasediagrams.com/#/)
 
 
+### MISC
+create requirements.txt:
+```
+pip freeze > requirements.txt
+```
+and add to github repo:
+```
+git add requirements.txt
+```
+
 *Others:
 - [SI664 Heritage Site folder](https://github.com/yuanlii/SI664_Heritagesites/tree/master/scripts/venv)
