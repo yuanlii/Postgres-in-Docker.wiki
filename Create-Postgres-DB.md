@@ -14,6 +14,7 @@ Online tool for drawing diagram - [dbdiagram.io](https://dbdiagram.io/d)
 Other tools to consider:
 - [quickDBD](https://app.quickdatabasediagrams.com/#/)
 
+postgres SQL create tables - [documentation](http://www.postgresqltutorial.com/postgresql-create-table/)
 
 ### MISC
 create requirements.txt:
