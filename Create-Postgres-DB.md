@@ -29,7 +29,10 @@ To stop tracking a file that is currently tracked, use:
 ```
 git rm --cached
 ```
-
+The rm -r command will recursively remove your folder: (warning! will delete folder from local folder as well!)
+```
+git rm -r folder-name
+```
 
 
 *Others:
