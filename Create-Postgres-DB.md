@@ -3,3 +3,7 @@ reference:
 - [question on set up postgreSQL driver](https://stackoverflow.com/questions/34407531/connect-pyodbc-to-postgres)
 - [More question on set up postgreSQL driver](https://stackoverflow.com/questions/44337348/pyodbc-connection-issue-with-psqlodbc-driver-on-osx)
 - [Connect to PostgreSQL Data in Python on Linux/UNIX](https://www.cdata.com/kb/tech/postgresql-odbc-python-linux.rst)
+
+### install psqlodbc 
+Can download postgreSQL psqlodbc file on official website - [link](https://www.postgresql.org/ftp/odbc/versions/);
+You may also brew install it directly.
