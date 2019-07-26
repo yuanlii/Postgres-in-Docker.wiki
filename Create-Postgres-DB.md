@@ -24,6 +24,13 @@ and add to github repo:
 ```
 git add requirements.txt
 ```
+create gitignore file and exclude files not want to upload to github repo, e.g., venv, .DS_store, etc.
+To stop tracking a file that is currently tracked, use: 
+```
+git rm --cached
+```
+
+
 
 *Others:
 - [SI664 Heritage Site folder](https://github.com/yuanlii/SI664_Heritagesites/tree/master/scripts/venv)
