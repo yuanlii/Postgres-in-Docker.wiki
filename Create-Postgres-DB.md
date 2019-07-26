@@ -7,3 +7,10 @@ reference:
 ### install psqlodbc 
 Can download postgreSQL psqlodbc file on official website - [link](https://www.postgresql.org/ftp/odbc/versions/);
 You may also brew install it directly.
+
+
+### Design database schema
+
+
+*Others:
+- [SI664 Heritage Site folder](https://github.com/yuanlii/SI664_Heritagesites/tree/master/scripts/venv)
