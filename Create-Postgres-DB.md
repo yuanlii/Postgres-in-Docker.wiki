@@ -79,6 +79,15 @@ Debug           = 0
 
 Usually, the system will try to find these two files in the certain orders. More can be seen in this [tutorial](https://www.simba.com/products/PostgreSQL/doc/ODBC_InstallGuide/mac/content/odbc/re/configuring/odbcini.htm).
 
+### Create database and tables
+navigate to database:
+```
+postgres=# \c banking
+```
+list all tables in database:
+```
+banking=# \dt
+```
 
 *Others:
 - [SI664 Heritage Site folder](https://github.com/yuanlii/SI664_Heritagesites/tree/master/scripts/venv)
