@@ -46,8 +46,36 @@ odbcinst.ini
 ```
 The first file is used to define connection options, and the second one is used to define driver options. More can be seen in this [tutorial](https://db.rstudio.com/best-practices/drivers/). (Notice: to include the leading dot, which is used to hide the file)
 
-Usually, the system will try to find these two files in the certain orders. More can be seen in this [tutorial](https://www.simba.com/products/PostgreSQL/doc/ODBC_InstallGuide/mac/content/odbc/re/configuring/odbcini.htm).
+Sample .obdc.ini file looks like below:
+```
+[ODBC Data Sources]
+my_driver = postodbc
 
+[ODBC]
+Trace = 0
+
+[my_driver]
+Driver      = /usr/local/lib/psqlodbcw.so
+ServerName  = localhost
+Port        = 5432
+Database    = postgres
+Username    = XXX
+Password    = XXX
+```
+
+Sample odbcinst.ini looks like below:
+```
+[ODBC Drivers]
+postodbc = Installed
+
+[postodbc]
+Description     = PostgreSQL ODBC driver
+Driver          = /usr/local/lib/psqlodbcw.so
+Setup           = /usr/local/lib/psqlodbcw.so
+Debug           = 0
+```
+
+Usually, the system will try to find these two files in the certain orders. More can be seen in this [tutorial](https://www.simba.com/products/PostgreSQL/doc/ODBC_InstallGuide/mac/content/odbc/re/configuring/odbcini.htm).
 
 
 *Others:
