@@ -36,6 +36,8 @@ git rm -r folder-name
 ```
 
 ### Configure DSN
+General configuration steps can follow this [tutorial](https://www.cdata.com/kb/tech/postgresql-odbc-python-linux.rst).
+
 First cd to home directory, and open in vscode, you can see all the hidden files in the editor. Create two files:
 ```
 .odbc.ini file
