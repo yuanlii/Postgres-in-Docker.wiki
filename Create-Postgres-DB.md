@@ -82,3 +82,4 @@ Usually, the system will try to find these two files in the certain orders. More
 
 *Others:
 - [SI664 Heritage Site folder](https://github.com/yuanlii/SI664_Heritagesites/tree/master/scripts/venv)
+- [use github with secret keys](https://stackoverflow.com/questions/29056008/using-github-with-secret-keys)
