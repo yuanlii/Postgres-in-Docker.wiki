@@ -136,7 +136,7 @@ conn.commit()
 crsr.close()
 conn.close()
 ```
-
+More details can be seen in this [post](https://stackoverflow.com/questions/7744742/cant-create-tables-in-access-with-pyodbc)
 
 *Others:
 - [SI664 Heritage Site folder](https://github.com/yuanlii/SI664_Heritagesites/tree/master/scripts/venv)
