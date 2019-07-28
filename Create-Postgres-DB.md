@@ -35,6 +35,20 @@ The rm -r command will recursively remove your folder: (warning! will delete fol
 git rm -r folder-name
 ```
 
+### Configure DSN
+First cd to home directory, and open in vscode, you can see all the hidden files in the editor. Create two files:
+```
+.odbc.ini file
+```
+and 
+```
+odbcinst.ini
+```
+The first file is used to define connection options, and the second one is used to define driver options. More can be seen in this [tutorial](https://db.rstudio.com/best-practices/drivers/). (Notice: to include the leading dot, which is used to hide the file)
+
+Usually, the system will try to find these two files in the certain orders. More can be seen in this [tutorial](https://www.simba.com/products/PostgreSQL/doc/ODBC_InstallGuide/mac/content/odbc/re/configuring/odbcini.htm).
+
+
 
 *Others:
 - [SI664 Heritage Site folder](https://github.com/yuanlii/SI664_Heritagesites/tree/master/scripts/venv)
