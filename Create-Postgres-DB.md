@@ -89,6 +89,55 @@ list all tables in database:
 banking=# \dt
 ```
 
+### Create tables using Python
+sample python file for connecting postgresSQL and create new tables:
+```python
+conn = pyodbc.connect(dsn="my_driver")
+crsr = conn.cursor()
+# crsr = conn.execute("SELECT 123 AS n")
+
+
+# Open and read the file as a single buffer
+script_path = '/Users/liyuan/Desktop/Docker-hw/create_banking_db.sql'
+fd = open(script_path, 'r')
+sql_script = fd.read()
+fd.close()
+
+# Get all SQL statements (split on ';')
+sql_statements = sql_script.split(';')
+
+# Execute SQL statements
+for statement in sql_statements:
+    if not statement.strip():
+        continue
+    crsr.execute(statement)
+    print('Statement executed:'+ ' %s' % str(statement) + '\n')
+
+conn.commit()
+crsr.close()
+conn.close()
+```
+
+Remember to define a cursor using:
+```python
+crsr = conn.cursor()
+```
+and use cursor to execute each statement using:
+```python
+crsr.execute(statement)
+```
+and important step is to commit your changes using: (*otherwise, it won't make any actual changed to the database)
+```python
+conn.commit()
+```
+then finally to close the cursor and connection:
+```
+conn.commit()
+crsr.close()
+conn.close()
+```
+
+
 *Others:
 - [SI664 Heritage Site folder](https://github.com/yuanlii/SI664_Heritagesites/tree/master/scripts/venv)
 - [use github with secret keys](https://stackoverflow.com/questions/29056008/using-github-with-secret-keys)
