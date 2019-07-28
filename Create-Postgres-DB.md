@@ -88,6 +88,7 @@ list all tables in database:
 ```
 banking=# \dt
 ```
+More commands can be seen in this [tutorial](https://chartio.com/resources/tutorials/how-to-list-databases-and-tables-in-postgresql-using-psql/)
 
 ### Create tables using Python
 sample python file for connecting postgresSQL and create new tables:
