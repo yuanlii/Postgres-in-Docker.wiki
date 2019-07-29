@@ -24,4 +24,8 @@ print(fake.ipv4_private())
 ### Bulk load data to Postgresql using Python
 - can see this [tutorial](https://www.mydatahack.com/how-to-bulk-load-data-into-postgresql-with-python/)
 
-Reference: Bulk load data into MySQL tables: [link](https://github.com/yuanlii/SI664-scripts/blob/master/scripts/input/sql/unesco_heritage_sites.sql)
+
+
+Reference: 
+Bulk load data into MySQL tables: [link](https://github.com/yuanlii/SI664-scripts/blob/master/scripts/input/sql/unesco_heritage_sites.sql)
+Python naming convention - [link](https://www.python.org/dev/peps/pep-0008/#source-file-encoding)
