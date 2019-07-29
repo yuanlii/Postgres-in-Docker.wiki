@@ -20,6 +20,9 @@ fake = Faker()
 fake.add_provider(internet)
 print(fake.ipv4_private())
 ```
+More usage and commands can be access via [Faker offical documentation](https://faker.readthedocs.io/en/master/)
+
+More Facker usage can be seen in this [tutorial](https://semaphoreci.com/community/tutorials/generating-fake-data-for-python-unit-tests-with-faker)
 
 ### Bulk load data to Postgresql using Python
 - can see this [tutorial](https://www.mydatahack.com/how-to-bulk-load-data-into-postgresql-with-python/)
@@ -27,5 +30,6 @@ print(fake.ipv4_private())
 
 
 Reference: 
-Bulk load data into MySQL tables: [link](https://github.com/yuanlii/SI664-scripts/blob/master/scripts/input/sql/unesco_heritage_sites.sql)
-Python naming convention - [link](https://www.python.org/dev/peps/pep-0008/#source-file-encoding)
+Bulk load data into MySQL tables: [link](https://github.com/yuanlii/SI664-scripts/blob/master/scripts/input/sql/unesco_heritage_sites.sql);
+Python naming convention - [link](https://www.python.org/dev/peps/pep-0008/#source-file-encoding);
+
