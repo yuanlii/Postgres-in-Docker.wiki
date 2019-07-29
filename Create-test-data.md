@@ -13,3 +13,10 @@ More general usage of specifying localized provider:
 ```
 -l {bg_BG,cs_CZ,...,zh_CN,zh_TW}: allows use of a localized provider
 ```
+Can also specify internet provider:
+```python
+## add different providers
+fake = Faker()
+fake.add_provider(internet)
+print(fake.ipv4_private())
+```
