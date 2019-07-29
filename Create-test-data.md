@@ -20,3 +20,8 @@ fake = Faker()
 fake.add_provider(internet)
 print(fake.ipv4_private())
 ```
+
+### Bulk load data to Postgresql using Python
+- can see this [tutorial](https://www.mydatahack.com/how-to-bulk-load-data-into-postgresql-with-python/)
+
+Reference: Bulk load data into MySQL tables: [link](https://github.com/yuanlii/SI664-scripts/blob/master/scripts/input/sql/unesco_heritage_sites.sql)
