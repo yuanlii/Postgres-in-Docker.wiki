@@ -28,13 +28,6 @@ More Facker usage can be seen in this [tutorial](https://semaphoreci.com/communi
 - can see this [tutorial](https://www.mydatahack.com/how-to-bulk-load-data-into-postgresql-with-python/)
 
 
-### MISC
-pip freeze requirements.txt, also to reinstall all the dependencies using the following commands:
-```
-$ env1/bin/pip freeze > requirements.txt
-$ env2/bin/pip install -r requirements.txt
-```
-
 Reference: 
 Bulk load data into MySQL tables: [link](https://github.com/yuanlii/SI664-scripts/blob/master/scripts/input/sql/unesco_heritage_sites.sql);
 Python naming convention - [link](https://www.python.org/dev/peps/pep-0008/#source-file-encoding);
