@@ -11,3 +11,11 @@ Then inside .gitignore file:
 ```
 
 More can be seen in this [post](https://stackoverflow.com/questions/6313126/how-to-remove-a-directory-from-git-repository)
+
+
+### Pip freeze dependencies
+pip freeze requirements.txt, also to reinstall all the dependencies using the following commands:
+```
+$ env1/bin/pip freeze > requirements.txt
+$ env2/bin/pip install -r requirements.txt
+```
