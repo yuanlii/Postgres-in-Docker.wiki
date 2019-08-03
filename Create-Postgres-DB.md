@@ -148,6 +148,14 @@ FROM 'C:\tmp\persons.csv' DELIMITER ',' CSV HEADER;
 ```
 *more can be seen in this [tutorial](http://www.postgresqltutorial.com/import-csv-file-into-posgresql-table/)
 
+Drop table if exists:
+```
+DROP TABLE [ IF EXISTS ] name [, ...] [ CASCADE | RESTRICT ]
+```
+*reference from [official documentation](https://www.postgresql.org/docs/8.2/sql-droptable.html)
+
+
+
 *Others:
 - [SI664 Heritage Site folder](https://github.com/yuanlii/SI664_Heritagesites/tree/master/scripts/venv)
 - [use github with secret keys](https://stackoverflow.com/questions/29056008/using-github-with-secret-keys)
