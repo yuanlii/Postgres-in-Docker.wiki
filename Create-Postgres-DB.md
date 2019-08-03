@@ -139,6 +139,15 @@ conn.close()
 ```
 More details can be seen in this [post](https://stackoverflow.com/questions/7744742/cant-create-tables-in-access-with-pyodbc)
 
+### Populate csv data to Postgres
+
+Import CSV file into a table using COPY statement:
+```
+COPY persons(first_name,last_name,dob,email) 
+FROM 'C:\tmp\persons.csv' DELIMITER ',' CSV HEADER;
+```
+*more can be seen in this [tutorial](http://www.postgresqltutorial.com/import-csv-file-into-posgresql-table/)
+
 *Others:
 - [SI664 Heritage Site folder](https://github.com/yuanlii/SI664_Heritagesites/tree/master/scripts/venv)
 - [use github with secret keys](https://stackoverflow.com/questions/29056008/using-github-with-secret-keys)
