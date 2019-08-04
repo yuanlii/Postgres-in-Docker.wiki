@@ -79,6 +79,13 @@ Then restart again:
 ```
 $ docker run --name local-postgres9.6 -p 5432:5432 -e POSTGRES_PASSWORD=password -d --volumes-from postgres9.6-database postgres:9.6
 ```
+*notice: remember to shut down your local postgres server first before you run the Postgres in docker; Can use 
+```
+$ pg_ctl -D /usr/local/var/postgres stop
+```
+to shut down the local Postgres server.
+
+Then you will be able to run and invoke the postgres in docker:
 ```
 $ psql -h localhost -p 5432 -U postgres
 ```
@@ -88,12 +95,8 @@ postgres=# \du+
 ```
 
 ### Load data to postgres
-*notice: remember to shut down your local postgres server first before you run the Postgres in docker; Can use 
-```
-$ pg_ctl -D /usr/local/var/postgres stop
-```
-to shut down the local Postgres server.
 
+TODO:
 
 
 
