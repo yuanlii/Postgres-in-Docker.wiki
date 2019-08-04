@@ -120,9 +120,39 @@ can also search for images directly from the command line using
 ```
 $ docker search [OPTIONS] TERM
 ```
-__difference between base and child images__:
+__Different types of images__:
 - Base images - images that have no parent image, usually images with an OS like ubuntu, busybox or debian.
 - Child images - images that build on base images and add additional functionality.
 - Official images - images that are officially maintained and supported by the folks at Docker. 
-- User images - images created and shared by users like you and me. Typically formatted as user/image-name.
+- User images - images created and shared by users like you and me. Typically formatted as user/image-name. All user images are based on a base image. 
+
+## Create an Image
+__Step 1: Git clone a web app from github__, for example:
+```
+$ git clone https://github.com/prakhar1989/docker-curriculum.git
+$ cd docker-curriculum/flask-app
+```
+__step 2: Create an image with the web app__
+Need to build upon base image, using Python image:
+```
+python:3-onbuild
+```
+(the onbuild version handles requirements.txt and pip install)
+
+__step 3: Dockerfile__
+A Dockerfile is a simple text file that contains a list of commands that the Docker client calls while creating an image. 
+
+Create an empty Dockerfile in app level, for example:
+```
+Yuanlii:flask-app liyuan$ touch Dockerfile
+```
+open Dockerfile:
+```
+Yuanlii:flask-app liyuan$ open Dockerfile
+```
+So far 小结：three components needed to build an image:
+- a web app - 需要deploy的内容
+- base image setp - 相当于准备好环境, handle requirements.txt
+- Dockerfile - specify commands that is going to run
+
 
