@@ -29,5 +29,11 @@ run more than just one command in a container:
 ```
 $ docker run -it busybox sh
 ```
-Running the run command with the -it flags attaches us to an interactive tty in the container. 
+Running the run command with the -it flags attaches us to an interactive tty in the container. Now we can run as many commands in the container as we want.
 
+*Docker creates a new container every time when you restart it
+
+more about docker run function, can use the following:
+```
+docker run --help
+```
