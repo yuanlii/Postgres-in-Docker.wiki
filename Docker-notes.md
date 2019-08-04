@@ -180,3 +180,4 @@ Linux command: use touch to create an empty file
 ```
 $ touch XX
 ```
+More can be seen in this [post](https://www.tecmint.com/8-pratical-examples-of-linux-touch-command/)
