@@ -94,9 +94,13 @@ Again checking postgres, using several commands such as the following:
 postgres=# \du+
 ```
 
-### Load data to postgres
+### Load data to postgres in Docker
 
 TODO:
+
+
+
+
 
 
 
