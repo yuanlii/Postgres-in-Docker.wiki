@@ -23,7 +23,7 @@ $ docker ps
 ```
 can also use below to list all previous usage of container:
 ```
-docker ps -a
+$ docker ps -a
 ```
 run more than just one command in a container:
 ```
@@ -37,3 +37,24 @@ more about docker run function, can use the following:
 ```
 docker run --help
 ```
+
+### Docker remove
+
+Use docker rm function to remove containers each time finished; otherwise, the containers will eat up disk space. Copy the container IDs and can remove them directly using the following:
+```
+$ docker rm 305297d7a235 ff0a5c3750b9
+```
+Can also remove all containers that have a status of exited:
+```
+$ docker rm $(docker ps -a -q -f status=exited)
+```
+- -q flag, only returns the numeric IDs
+- -f filters output based on conditions provided
+- --rm flag that can be passed to docker run which automatically deletes the container once it's exited from
+
+Similar functions can be achieved using docker container prune, to remove all stopped containers:
+```
+$ docker container prune
+```
+
+
