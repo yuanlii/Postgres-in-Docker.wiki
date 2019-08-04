@@ -10,6 +10,13 @@ $ docker pull postgres:9.6
 ```
 
 2.docker create container based on image:
+TODO: might need further modification -> use docker build directly with the following command:
+```
+$ docker build - < Dockerfile
+```
+
+__Notice__:
+Below is creating a container based on the source image:
 ```
 $ docker create -v /var/lib/postgresql/data --name postgres9.6-database alpine
 ```
