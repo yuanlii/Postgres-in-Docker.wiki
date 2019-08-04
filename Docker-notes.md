@@ -2,10 +2,12 @@
 - [official web page](https://hub.docker.com/editions/community/docker-ce-desktop-mac)
 
 ### Docker pull
-Use pull to fetch image from Docker registry, and saves it to our system:
+Use docker pull to fetch image from Docker registry, and saves it to our system:
 ```
 $ docker pull busybox
 ```
+Can think of as downloading image. 
+
 use the docker images command to see a list of all images on your system:
 ```
 $ docker images
@@ -61,3 +63,14 @@ use docker rmi => delete images that you no longer need by running:
 ```
 $ docker rmi
 ```
+
+### Understand Terms
+* Image - is like a blueprint that forms the basis of container. Use __docker pull__ to download
+* Containers 
+  - Created from Docker images and run the actual application
+  - create a container using __docker run__
+* Docker Daemon - The background service running on the host that manages building, running and distributing Docker containers. 
+* Docker Client - The command line tool that allows the user to interact with the daemon. 
+ 
+
+
