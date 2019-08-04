@@ -25,4 +25,6 @@ can also use below to list all previous usage of container:
 ```
 docker ps -a
 ```
-
+run more than just one command in a container:
+```
+```
