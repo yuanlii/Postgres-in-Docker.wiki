@@ -80,6 +80,16 @@ Debug           = 0
 Usually, the system will try to find these two files in the certain orders. More can be seen in this [tutorial](https://www.simba.com/products/PostgreSQL/doc/ODBC_InstallGuide/mac/content/odbc/re/configuring/odbcini.htm).
 
 ### Create database and tables
+
+drop database if exists:
+```
+DROP DATABASE [ IF EXISTS ] name
+```
+create database, for example:
+```
+CREATE DATABASE lusiadas;
+```
+
 navigate to database:
 ```
 postgres=# \c banking
