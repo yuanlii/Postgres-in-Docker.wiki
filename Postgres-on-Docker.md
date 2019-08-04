@@ -1,23 +1,25 @@
 Reference to [Setting up Docker & PostgreSQL — Connecting Locally — Using Advanced Functions](https://medium.com/@rrfd/setting-up-docker-postgresql-connecting-locally-using-advanced-functions-d8fe3bd58de6)
 
+Can download image directly from [Docker hub](https://hub.docker.com/search?q=postgres&type=image)
+
 ### Use Postgres on Docker
 
-pull postgres image (version 9.6):
+1.pull postgres image (version 9.6):
 ```
-docker pull postgres:9.6
+$ docker pull postgres:9.6
 ```
 
-docker create container based on image:
+2.docker create container based on image:
 ```
-docker create -v /var/lib/postgresql/data --name postgres9.6-database alpine
+$ docker create -v /var/lib/postgresql/data --name postgres9.6-database alpine
 ```
 - --name the container. Can name it the version of postgres we’re using: postgres9.6-database
 - alpine - a scaled down version of linux as an image in our container
   - Alpine is small, simple, and secure. Coming in at ~ 5 MB
 
-run a specific process in the container:
+3.run a specific process in the container:
 ```
-docker run --name local-postgres9.6 -p 5432:5432 -e POSTGRES_PASSWORD=password -d --volumes-from postgres9.6-database postgres:9.6
+$ docker run --name local-postgres9.6 -p 5432:5432 -e POSTGRES_PASSWORD=password -d --volumes-from postgres9.6-database postgres:9.6
 ```
 - --name - naming the container local-postgres9.6
 - -e - set the password to “password” 
@@ -28,7 +30,7 @@ docker run --name local-postgres9.6 -p 5432:5432 -e POSTGRES_PASSWORD=password -
 Then get into postgres by using the following command:
 ```
 >> Get into it
-psql -h localhost -p 5432 -U postgres
+$ psql -h localhost -p 5432 -U postgres
 ```
 
 result shows as below:
@@ -39,10 +41,54 @@ Type "help" for help.
 postgres=# 
 ```
 *potential risk: local postgres version different from docker postgres version --> is it gonna be a problem?
+目前使用中还没出现什么问题
 
-Understanding of the previous steps:
+__Understanding of the previous steps__:
 We have a alpine image of linux, which is linked to a container called postgres10.3-database with an attached volume. We’re then going to be running an instance of postgres 10.3 in that container which we called local-postgres10.3 which has an exposed port at 5432.
 
+
+4. Check if container is working okay:
+```
+$ docker container ls
+```
+Check all the images you have downloaded:
+```
+$ docker image ls
+```
+*Notice: Postgres and alpine are images, but are being run differently. One in the container and one below the container
+
+5. 正常usage of postgres
+Use command below to list all the users of postgres --> *notice: the result will show all postgres users that have registered __locally__
+```
+postgres=# \du
+```
+Show all the databases that are currently in use:
+```
+postgres=# \dl+
+```
+6. More checking of docker posgres
+Shut everything down, and log back in to make sure everything is saved correctly
+```
+$ docker stop local-postgres9.6
+```
+and 
+```
+$ docker rm -v local-postgres10.3
+```
+Then restart again:
+```
+$ docker run --name local-postgres9.6 -p 5432:5432 -e POSTGRES_PASSWORD=password -d --volumes-from postgres9.6-database postgres:9.6
+```
+```
+$ psql -h localhost -p 5432 -U postgres
+```
+Again checking postgres, using several commands such as the following:
+```
+postgres=# \du+
+```
+
+### Load data to postgres
+Using Docker: users是跟local registered的users一样，但是database好像是空的，需要自己去新建
 
 ### Understanding between Container and Image
 - container: Edits to a container are stored in a writeable layer. When the container is deleted, the writable layer is also deleted.
