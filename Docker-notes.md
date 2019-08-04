@@ -1,3 +1,5 @@
+Mainly reference from [Docker curriculum](https://docker-curriculum.com/)
+
 ### Set up Docker on mac
 - [official web page](https://hub.docker.com/editions/community/docker-ce-desktop-mac)
 
@@ -126,7 +128,7 @@ __Different types of images__:
 - Official images - images that are officially maintained and supported by the folks at Docker. 
 - User images - images created and shared by users like you and me. Typically formatted as user/image-name. All user images are based on a base image. 
 
-## Create an Image
+### Create an Image
 __Step 1: Git clone a web app from github__, for example:
 ```
 $ git clone https://github.com/prakhar1989/docker-curriculum.git
@@ -155,7 +157,7 @@ So far 小结：three components needed to build an image:
 - base image setp - 相当于准备好环境, handle requirements.txt
 - Dockerfile - specify commands that is going to run
 
-### docker build 
+### Docker build 
 Used to creating a Docker image from a Dockerfile
 ```
 Yuanlii:flask-app liyuan$ docker build -t yuanlii/catnip .
@@ -169,4 +171,5 @@ Yuanlii:flask-app liyuan$ docker run -p 8888:5000 yuanlii/catnip
 
 Notice: The output means using port 5000 for the server inside the container, and exposed this externally on port 8888. Need to open localhost:8888 can see the web app.
 
-
+### Docker on AWS
+TODO: - [tutorial](https://docker-curriculum.com/)
