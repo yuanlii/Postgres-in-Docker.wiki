@@ -89,6 +89,8 @@ postgres=# \du+
 
 ### Load data to postgres
 Using Docker: users是跟local registered的users一样，但是database好像是空的，需要自己去新建
+TODO -- 
+
 
 ### Understanding between Container and Image
 - container: Edits to a container are stored in a writeable layer. When the container is deleted, the writable layer is also deleted.
