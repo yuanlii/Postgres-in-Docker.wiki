@@ -10,10 +10,72 @@ $ docker pull postgres:9.6
 ```
 
 2.docker create container based on image:
+
 TODO: might need further modification -> use docker build directly with the following command:
 ```
 $ docker build - < Dockerfile
 ```
+Step by step:
+First need to prepare a Dockerfile, for example:
+```
+# Dockerfile
+FROM postgres:9.4
+
+RUN mkdir -p /tmp/psql_data/
+
+COPY db/structure.sql /tmp/psql_data/
+COPY scripts/init_docker_postgres.sh /docker-entrypoint-initdb.d/
+```
+- db/structure.sql is a sql dump, useful to initialize the first tablespace.
+
+Then create the .sh file, an example is as below: (reference from this stack overflow [post](https://stackoverflow.com/questions/29600369/starting-and-populating-a-postgres-container-in-docker))
+```
+DATABASE_NAME="db_name"
+DB_DUMP_LOCATION="/tmp/psql_data/structure.sql"
+
+echo "*** CREATING DATABASE ***"
+
+# create default database
+gosu postgres postgres --single <<EOSQL
+  CREATE DATABASE "$DATABASE_NAME";
+  GRANT ALL PRIVILEGES ON DATABASE "$DATABASE_NAME" TO postgres;
+EOSQL
+
+# clean sql_dump - because I want to have a one-line command
+
+# remove indentation
+sed "s/^[ \t]*//" -i "$DB_DUMP_LOCATION"
+
+# remove comments
+sed '/^--/ d' -i "$DB_DUMP_LOCATION"
+
+# remove new lines
+sed ':a;N;$!ba;s/\n/ /g' -i "$DB_DUMP_LOCATION"
+
+# remove other spaces
+sed 's/  */ /g' -i "$DB_DUMP_LOCATION"
+
+# remove firsts line spaces
+sed 's/^ *//' -i "$DB_DUMP_LOCATION"
+
+# append new line at the end (suggested by @Nicola Ferraro)
+sed -e '$a\' -i "$DB_DUMP_LOCATION"
+
+# import sql_dump
+gosu postgres postgres --single "$DATABASE_NAME" < "$DB_DUMP_LOCATION";
+
+
+echo "*** DATABASE CREATED! ***"
+```
+
+Finally, we are able to run:
+```
+(venv) Yuanlii:Docker-hw liyuan$ docker build -t yuanlii/custom_psql .
+```
+```
+(venv) Yuanlii:Docker-hw liyuan$ docker run -d --name custom_psql_running -p 5432:5432 yuanlii/custom_psql
+```
+
 
 __Notice__:
 Below is creating a container based on the source image:
