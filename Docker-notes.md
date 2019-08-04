@@ -173,3 +173,10 @@ Notice: The output means using port 5000 for the server inside the container, an
 
 ### Docker on AWS
 TODO: - [tutorial](https://docker-curriculum.com/)
+
+
+### MISC
+Linux command: use touch to create an empty file
+```
+$ touch XX
+```
