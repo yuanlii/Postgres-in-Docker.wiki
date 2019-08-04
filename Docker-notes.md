@@ -165,6 +165,8 @@ The terminal output shows as below:
 Yuanlii:flask-app liyuan$ docker run -p 8888:5000 yuanlii/catnip
  * Running on http://0.0.0.0:5000/ (Press CTRL+C to quit)
 ```
-More explanation: The command we just ran used port 5000 for the server inside the container and exposed this externally on port 8888. Head over to the URL with port 8888, where your app should be live.
+(*make sure to use your username registered in Docker as the prefix, i.e.,user_name/image_name)
+
+Notice: The output means using port 5000 for the server inside the container, and exposed this externally on port 8888. Need to open localhost:8888 can see the web app.
 
 
