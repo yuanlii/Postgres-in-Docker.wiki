@@ -57,4 +57,7 @@ Similar functions can be achieved using docker container prune, to remove all st
 $ docker container prune
 ```
 
-
+use docker rmi => delete images that you no longer need by running:
+```
+$ docker rmi
+```
