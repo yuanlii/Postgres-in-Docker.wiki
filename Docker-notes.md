@@ -27,4 +27,7 @@ docker ps -a
 ```
 run more than just one command in a container:
 ```
+$ docker run -it busybox sh
+```
+Running the run command with the -it flags attaches us to an interactive tty in the container. 
 
