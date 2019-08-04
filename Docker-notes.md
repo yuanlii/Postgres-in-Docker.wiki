@@ -109,4 +109,20 @@ $ docker stop static-site
 ```
 
 ### Docker Images
-build our own image => use that image to run our application locally => finally deploy on AWS to share 
+workflow: build our own image => use that image to run our application locally => finally deploy on AWS to share 
+*Can think of an image akin to a git repository - images can be committed with changes and have multiple versions. I
+
+Two ways of getting a new Docker image:
+* get it from a registry (such as the Docker Hub)
+* create your own
+
+can also search for images directly from the command line using 
+```
+$ docker search [OPTIONS] TERM
+```
+__difference between base and child images__:
+- Base images - images that have no parent image, usually images with an OS like ubuntu, busybox or debian.
+- Child images - images that build on base images and add additional functionality.
+- Official images - images that are officially maintained and supported by the folks at Docker. 
+- User images - images created and shared by users like you and me. Typically formatted as user/image-name.
+
