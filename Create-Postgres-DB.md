@@ -161,3 +161,4 @@ DROP TABLE [ IF EXISTS ] name [, ...] [ CASCADE | RESTRICT ]
 *Others:
 - [SI664 Heritage Site folder](https://github.com/yuanlii/SI664_Heritagesites/tree/master/scripts/venv)
 - [use github with secret keys](https://stackoverflow.com/questions/29056008/using-github-with-secret-keys)
+- [SI664 populate data into MySQL database](https://github.com/yuanlii/SI664-scripts/blob/master/scripts/input/sql/unesco_heritage_sites.sql)
