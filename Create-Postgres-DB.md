@@ -146,8 +146,8 @@ Import CSV file into a table using COPY statement:
 COPY persons(first_name,last_name,dob,email) 
 FROM 'C:\tmp\persons.csv' DELIMITER ',' CSV HEADER;
 ```
-*more can be seen in this [tutorial](http://www.postgresqltutorial.com/import-csv-file-into-posgresql-table/)
-*[tutorial](https://www.postgresql.org/docs/9.2/populate.html) of how to populate database of Postgres
+* more can be seen in this [tutorial](http://www.postgresqltutorial.com/import-csv-file-into-posgresql-table/)
+* [tutorial](https://www.postgresql.org/docs/9.2/populate.html) of how to populate database of Postgres
 
 Drop table if exists:
 ```
