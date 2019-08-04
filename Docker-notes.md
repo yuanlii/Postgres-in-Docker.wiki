@@ -74,5 +74,36 @@ $ docker rmi
 
 *More can be seen in [official documentation](https://docker-curriculum.com/)
 
+### Web apps with Docker 
+```
+$ docker run -d -P --name static-site prakhar1989/static-site
+```
+- -d will detach our terminal
+- -P will publish all exposed ports to random ports; can also specify a customized port, see below
+- --name corresponds to a name we want to give. 
 
+We can see the ports by running the command:
+```
+$ docker port [CONTAINER] 
+```
+e.g.,
+```
+$ docker port static-site
+```
+The result shows as below:
+```
+Yuanlii:~ liyuan$ docker port static-site
+443/tcp -> 0.0.0.0:32768
+80/tcp -> 0.0.0.0:32769
+```
+Now can go to http://localhost:32769/ to check the result --> Viola! Successfully host a web app directly downloaded from docker image.
 
+Can also specify a customized port:
+```
+$ docker run -p 8888:80 prakhar1989/static-site
+```
+
+run docker stop by giving the container ID to stop a detached container:
+```
+$ docker stop static-site
+```
