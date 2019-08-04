@@ -71,6 +71,8 @@ $ docker rmi
   - create a container using __docker run__
 * Docker Daemon - The background service running on the host that manages building, running and distributing Docker containers. 
 * Docker Client - The command line tool that allows the user to interact with the daemon. 
- 
+
+*More can be seen in [official documentation](https://docker-curriculum.com/)
+
 
 
