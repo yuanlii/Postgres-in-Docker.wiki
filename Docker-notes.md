@@ -107,3 +107,6 @@ run docker stop by giving the container ID to stop a detached container:
 ```
 $ docker stop static-site
 ```
+
+### Docker Images
+build our own image => use that image to run our application locally => finally deploy on AWS to share 
