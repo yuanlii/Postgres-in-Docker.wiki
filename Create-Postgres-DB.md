@@ -154,7 +154,8 @@ DROP TABLE [ IF EXISTS ] name [, ...] [ CASCADE | RESTRICT ]
 ```
 *reference from [official documentation](https://www.postgresql.org/docs/8.2/sql-droptable.html)
 
-
+### SQL queries
+[tutorial](http://www.sqlservertutorial.net/sql-server-basics/sql-server-cross-join/) of cross join
 
 *Others:
 - [SI664 Heritage Site folder](https://github.com/yuanlii/SI664_Heritagesites/tree/master/scripts/venv)
