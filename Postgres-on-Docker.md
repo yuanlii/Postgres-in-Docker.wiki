@@ -88,8 +88,13 @@ postgres=# \du+
 ```
 
 ### Load data to postgres
-Using Docker: users是跟local registered的users一样，但是database好像是空的，需要自己去新建
-TODO -- 
+*notice: remember to shut down your local postgres server first before you run the Postgres in docker; Can use 
+```
+$ pg_ctl -D /usr/local/var/postgres stop
+```
+to shut down the local Postgres server.
+
+
 
 
 ### Understanding between Container and Image
