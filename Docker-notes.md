@@ -1,4 +1,5 @@
-Mainly reference from [Docker curriculum](https://docker-curriculum.com/)
+Mainly reference from [Docker curriculum](https://docker-curriculum.com/);
+More learning materials or Q&A can be seen in [official documentation](https://docs.docker.com/docker-for-mac/install/) and [documentation here](https://docs.docker.com/get-started/)
 
 ### Set up Docker on mac
 - [official web page](https://hub.docker.com/editions/community/docker-ce-desktop-mac)
