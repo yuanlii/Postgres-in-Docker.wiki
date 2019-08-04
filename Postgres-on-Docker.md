@@ -75,6 +75,10 @@ Finally, we are able to run:
 ```
 (venv) Yuanlii:Docker-hw liyuan$ docker run -d --name custom_psql_running -p 5432:5432 yuanlii/custom_psql
 ```
+Above command will build a container, but exist immediately; instead try implement the command below to keep the container running in the background:
+```
+$ docker run -t -d --name custom_psql_running -p 5432:5432 custom_psql
+```
 
 
 __Notice__:
