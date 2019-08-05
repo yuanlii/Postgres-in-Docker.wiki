@@ -172,9 +172,30 @@ Again checking postgres, using several commands such as the following:
 postgres=# \du+
 ```
 
-### Load data to postgres in Docker
+### Initialize postgres in Docker
+1. Dockerfile - used to define docker image, and load database schema
+```
+# specify postgres image & version
+FROM postgres:9.6
+ENV POSTGRES_PASSWORD 12345
+# Below used to add init.sql to docker for it to run
+ADD init.sql /docker-entrypoint-initdb.d/init.sql
+```
 
-TODO:
+2. setup.sh - used to build & run docker image
+```
+# build a docker image named as yuanlii/custom_psql, and don't forget the period in the end (specifying the current directory)
+docker build -t yuanlii/custom_psql .
+# run docker image to create a container
+docker run -t --rm -d -p 5432:5432 --network my-bridge-network --name custom_psql_running yuanlii/custom_psql
+```
+- -t - tag
+- --rm - remove the container while it finishes
+- -p - port, usually specify as 5432:5432
+- network - need to create a network first, named it `my-bridge-network`
+- name - the name for the docker container, named as `custom_psql_running`
+- at last, specify the image currently using to create the container, e.g., `yuanlii/custom_psql`
+
 
 
 
