@@ -19,3 +19,7 @@ pip freeze requirements.txt, also to reinstall all the dependencies using the fo
 $ env1/bin/pip freeze > requirements.txt
 $ env2/bin/pip install -r requirements.txt
 ```
+
+
+### Postgres cheetsheet
+- [most frequently-used Postgres commands](https://gist.github.com/Kartones/dd3ff5ec5ea238d4c546)
