@@ -268,3 +268,4 @@ postgres在用default user postgres的时候，可以不需要用password就可�
 - [Setting up Docker & PostgreSQL — Connecting Locally — Using Advanced Functions
 ](https://medium.com/@rrfd/setting-up-docker-postgresql-connecting-locally-using-advanced-functions-d8fe3bd58de6)
 - [Starting and populating a Postgres container in Docker](https://stackoverflow.com/questions/29600369/starting-and-populating-a-postgres-container-in-docker#comment76077388_36532635)
+- [A beginner's guide to setting up your own Postgres database server with Docker and Flask!](https://mukulrathi.com/docker-postgres-flask/)
