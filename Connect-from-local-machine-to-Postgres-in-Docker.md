@@ -18,3 +18,10 @@ postgres=# select * from account;
 ------------+---------+------------
 (0 rows)
 ```
+Can specify the following line in your .sql file, in order to specifically connect to the database that you want: (after the database is created)
+```
+\connect banking_db;
+```
+
+__Create schema vs. create database__:
+By default, postgres will create tables in the database with schema "public"; So you can specify your own schema within the database, or can also leave as default schema.
