@@ -163,7 +163,10 @@ Drop table if exists:
 ```
 DROP TABLE [ IF EXISTS ] name [, ...] [ CASCADE | RESTRICT ]
 ```
-*reference from [official documentation](https://www.postgresql.org/docs/8.2/sql-droptable.html)
+reference:
+* reference from [official documentation](https://www.postgresql.org/docs/8.2/sql-droptable.html)
+* [Tutorial: Loading Data into Postgres using Python and CSVs](https://www.dataquest.io/blog/loading-data-into-postgres/)
+
 
 ### SQL queries
 [tutorial](http://www.sqlservertutorial.net/sql-server-basics/sql-server-cross-join/) of cross join
