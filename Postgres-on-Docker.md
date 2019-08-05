@@ -172,7 +172,7 @@ Again checking postgres, using several commands such as the following:
 postgres=# \du+
 ```
 
-### Initialize postgres in Docker
+## Initialize postgres in Docker 
 1. Dockerfile - used to define docker image, and load database schema
 ```
 # specify postgres image & version
@@ -211,9 +211,45 @@ docker-run.sh:
 docker run -t --rm -d -p 5432:5432 --network my-bridge-network --name custom_psql_running yuanlii/custom_psql
 ```
 
+MISC:
+Use the following command will run the .sh file (shell script file) directly 
+```
+$. .\docker-build.sh 
+```
+can also use `&&` to run two .sh files at the same time:
+```
+$. .\docker-build.sh && .\docker-run.sh
+```
+
+After creating the container, can right click on container in VScode directly to enter the shell of the VM. When inside the VM, command scripts are written in the same way as locally. 
+
+Get inside postgres:
+```
+psql -h localhost -p 5432 -U postgres
+```
+will get output of 
+```
+psql (9.6.14)
+Type "help" for help.
+
+postgres=# 
+```
+then you may inspect the database as you want, more postgres commands can be accessed [here](https://github.com/yuanlii/Postgre-project/wiki/PostgreSQL-Setup)
+
+*Helpful command:
+Check running processes:  (reference from [post](https://stackoverflow.com/questions/7975414/how-to-check-status-of-postgresql-server-mac-os-x))
+```
+ps auxwww | grep postgres
+```
+So you can use the above command to check whether the db is connected successfully or not.
 
 
-### Understanding between Container and Image
+### Debug小结
+- something fails --> try simply your codes + run it line by line to see what went wrong
+- meanwhile, reference official documentation to make it as close as possible
+- 在查stack overflow时候，遇到不清楚的概念，可以先去official documentation理解一下 --> 尽量理解整个process的workflow & structure
+
+### Further study: Understanding between Container and Image
 - container: Edits to a container are stored in a writeable layer. When the container is deleted, the writable layer is also deleted.
 - Image: However edits, underlying image remains unchanged; If all containers have a unique writable layer, multiple containers can share access to the same image yet use their own data. 多个container可以对应同一个image
 
