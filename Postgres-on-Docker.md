@@ -186,6 +186,10 @@ ADD init.sql /docker-entrypoint-initdb.d/init.sql
 ```
 # build a docker image named as yuanlii/custom_psql, and don't forget the period in the end (specifying the current directory)
 docker build -t yuanlii/custom_psql .
+
+# create a docker network
+docker network create -d bridge my-bridge-network
+
 # run docker image to create a container
 docker run -t --rm -d -p 5432:5432 --network my-bridge-network --name custom_psql_running yuanlii/custom_psql
 ```
@@ -196,10 +200,16 @@ docker run -t --rm -d -p 5432:5432 --network my-bridge-network --name custom_psq
 - name - the name for the docker container, named as `custom_psql_running`
 - at last, specify the image currently using to create the container, e.g., `yuanlii/custom_psql`
 
-
-
-
-
+*Notice: For best practice, can also separate `docker build` and `docker run` function:
+e.g., docker-build.sh:
+```
+docker build -t yuanlii/custom_psql .
+```
+docker-run.sh:
+```
+# we created a network first: `docker network create -d bridge my-bridge-network`
+docker run -t --rm -d -p 5432:5432 --network my-bridge-network --name custom_psql_running yuanlii/custom_psql
+```
 
 
 
