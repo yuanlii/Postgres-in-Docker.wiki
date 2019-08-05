@@ -75,11 +75,16 @@ Finally, we are able to run:
 ```
 (venv) Yuanlii:Docker-hw liyuan$ docker run -d --name custom_psql_running -p 5432:5432 yuanlii/custom_psql
 ```
-Above command will build a container, but exist immediately; instead try implement the command below to keep the container running in the background:
+Above command will build a container, but exist immediately; instead try implement the command below to keep the container running in the background: (updated: still not work)
 ```
 $ docker run -t -d --name custom_psql_running -p 5432:5432 custom_psql
 ```
 
+How to keep container running in the background, by adding -f dev/null :
+```
+$ docker run -d centos tail -f /dev/null
+```
+(*centos is the name of the image)
 
 __Notice__:
 Below is creating a container based on the source image:
