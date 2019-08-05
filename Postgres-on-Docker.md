@@ -210,6 +210,7 @@ docker-run.sh:
 # we created a network first: `docker network create -d bridge my-bridge-network`
 docker run -t --rm -d -p 5432:5432 --network my-bridge-network --name custom_psql_running yuanlii/custom_psql
 ```
+- -d - 注意使用detached mode，otherwise可能报错
 
 MISC:
 Use the following command will run the .sh file (shell script file) directly 
@@ -249,9 +250,14 @@ So you can use the above command to check whether the db is connected successful
 - meanwhile, reference official documentation to make it as close as possible
 - 在查stack overflow时候，遇到不清楚的概念，可以先去official documentation理解一下 --> 尽量理解整个process的workflow & structure
 
-### Further study: Understanding between Container and Image
+### Further study: 
+Understanding between Container and Image:
 - container: Edits to a container are stored in a writeable layer. When the container is deleted, the writable layer is also deleted.
 - Image: However edits, underlying image remains unchanged; If all containers have a unique writable layer, multiple containers can share access to the same image yet use their own data. 多个container可以对应同一个image
+
+注意：每次修改Dockerfile，都需要重新docker build这个image (container会随着image被remove而被remove，因此可以不用管它）
+
+postgres在用default user postgres的时候，可以不需要用password就可以进入shell.
 
 ### MISC
 - [Container Network Creation](https://severalnines.com/blog/deploying-postgresql-docker-container)
