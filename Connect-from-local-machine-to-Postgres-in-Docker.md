@@ -35,3 +35,30 @@ By using cursor.execute("insert into ... values (?..) returning customer_id) to 
     # get customer_id returned
     customer_id = crsr.fetchone()[0]
 ```
+
+### Postgres Foreign Keys
+
+[Usage of Foreign keys in Postgres](https://www.postgresql.org/docs/8.1/tutorial-fk.html) --> good
+```
+CREATE TABLE cities (
+        city     varchar(80) primary key,
+        location point
+);
+
+CREATE TABLE weather (
+        city      varchar(80) references cities(city),
+        temp_lo   int,
+        temp_hi   int,
+        prcp      real,
+        date      date
+);
+```
+Now insert below will raise error:
+```
+INSERT INTO weather VALUES ('Berkeley', 45, 53, 0.0, '1994-11-28');
+```
+```
+ERROR:  insert or update on table "weather" violates foreign key constraint "weather_city_fkey"
+DETAIL:  Key (city)=(Berkeley) is not present in table "cities".
+```
+
