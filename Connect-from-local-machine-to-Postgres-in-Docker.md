@@ -1,3 +1,41 @@
+## Configure ODBC
+
+reference: [Configuring ODBC on Mac OS X](https://drill.apache.org/docs/configuring-odbc-on-mac-os-x/)
+When using Mac OS X, the installer will creates a sample user DSN in odbc.ini in either of the following locations:
+```
+~/Library/ODBC/odbc.ini
+~/.odbc.ini
+```
+
+You may configure your `.odbc.ini` file by using the following:
+```
+[ODBC Data Sources]
+my_driver = postodbc
+
+[ODBC]
+Trace = 0
+
+[my_driver]
+Driver      = /usr/local/lib/psqlodbcw.so
+ServerName  = localhost
+Port        = 5432
+Database    = banking_db
+Username    = postgres
+Password    = 12345
+```
+
+And configure your `odbcinst.ini` file by using the following:
+```
+[ODBC Drivers]
+postodbc = Installed
+
+[postodbc]
+Description     = PostgreSQL ODBC driver
+Driver          = /usr/local/lib/psqlodbcw.so
+Setup           = /usr/local/lib/psqlodbcw.so
+Debug           = 0
+```
+
 ### Edit postgres in Docker
 Enter a docker container by using the following: 
 ```
