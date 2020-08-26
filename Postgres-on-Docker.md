@@ -269,3 +269,41 @@ postgres在用default user postgres的时候，可以不需要用password就可�
 ](https://medium.com/@rrfd/setting-up-docker-postgresql-connecting-locally-using-advanced-functions-d8fe3bd58de6)
 - [Starting and populating a Postgres container in Docker](https://stackoverflow.com/questions/29600369/starting-and-populating-a-postgres-container-in-docker#comment76077388_36532635)
 - [A beginner's guide to setting up your own Postgres database server with Docker and Flask!](https://mukulrathi.com/docker-postgres-flask/)
+
+
+## update: Docker Postgres cheatsheet (08/25/20)
+1) preparation:
+- Dockerfile:
+```
+FROM postgres:12  // the version of postgres you are looking for
+
+ENV POSTGRES_PASSWORD 12345   // postgres password
+ENV POSTGRES_USER yuanli      // username, db needs to be consistent with you Django app
+ENV POSTGRES_DB portfolio_db
+ENV PGDATA /var/lib/postgresql/data // location to store all postgres data (can create a separate folder)
+```
+- build.sh
+```
+docker build \
+    -f Dockerfile \
+    -t my-postgres:0.0.1 .   // name your postgres
+
+```
+- run.sh
+```
+docker run -d \
+    --name my-postgres-instance \
+    -v ${PWD}/data:/var/lib/postgresql/data \   // volume mount to this dir
+    -p 5432:5432 \   // important: consistent with default postgres so as to use in web app
+    my-postgres:0.0.1
+```
+`. ./run.sh` and `. ./build.sh` to build Docker environment
+
+2) run Docker build & run
+  - after docker is set up, enter the docker environment such as:
+    `docker exec -it 34f17c3cb30bb831aa900ec29084edd2dd18f883c6dcd610c2799cadc3f9b217 /bin/sh -c "[ -e /bin/bash ] && /bin/bash || /bin/sh"`
+     - if using VS code, can use extension to achieve such 
+
+3) postgres commands
+   use`# psql -U yuanli portfolio_db` to enter DB from Docker shell
+   - `postgres=# \l` - list db
