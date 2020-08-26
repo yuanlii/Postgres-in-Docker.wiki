@@ -307,3 +307,10 @@ docker run -d \
 3) postgres commands
    use`# psql -U yuanli portfolio_db` to enter DB from Docker shell
    - `postgres=# \l` - list db
+
+4) open web app
+   - if using Django, `python manage.py runserver`
+   - recap about Django:
+     - cautious when model changes => `python manage.py makemigrations` each time after model changes, and `python manage.py migrate` to migrate data to postgres DB
+        - Issue: Django migrate value invalid?
+          Solution: delete the previous migration files e.g.,`{repo}/migrations/0007_auto_20200826_0440.py` then run `python manage.py makemigrations` and `python manage.py migrate` again
